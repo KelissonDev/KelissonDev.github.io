@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelisson Oliveira | Portfólio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-principal: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-card-hover: rgba(30, 41, 59, 0.9);
+            --texto-principal: #f8fafc;
+            --texto-secundario: #94a3b8;
+            --cor-accent: #3b82f6;
+            --gradient-tech: linear-gradient(135deg, #3b82f6, #06b6d4);
+            --border-glow: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-principal);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Menu de Navegação Global */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            border-bottom: 1px solid var(--border-glow);
+            z-index: 999;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            color: var(--texto-secundario);
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        nav a:hover {
+            color: var(--texto-principal);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-tech);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Header / Hero Section */
+        header {
+            padding: 100px 20px 80px;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at top, rgba(59, 130, 246, 0.15), transparent 60%);
+        }
+
+        header .avatar-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        header .avatar-container::before {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            background: var(--gradient-tech);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.7;
+            filter: blur(8px);
+            transition: opacity 0.4s ease;
+        }
+
+        header img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #1e293b;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        header .avatar-container:hover img {
+            transform: scale(1.05) rotate(1deg);
+        }
+
+       header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+        header h3 {
+            font-size: 20px;
+            font-weight: 500;
+            color: #3b82f6;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            font-size: 15px;
+            color: var(--texto-secundario);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 32px;
+            background: var(--gradient-tech);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 10px 20px rgba(6, 182, 212, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(6, 182, 212, 0.35);
+        }
+
+        /* Estrutura Principal */
+        main {
+            max-width: 1050px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        section {
+            background: var(--bg-card);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            margin-bottom: 40px;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--border-glow);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        section:hover {
+            border-color: rgba(59, 130, 246, 0.25);
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffffff;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 24px;
+            background: var(--gradient-tech);
+            border-radius: 4px;
+        }
+
+        /* Sobre Mim */
+        #sobre p {
+            color: var(--texto-secundario);
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        /* Grid de Habilidades */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 25px 15px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+            border-color: rgba(6, 182, 212, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .card i {
+    font-size: 36px;
+    margin-bottom: 12px;
+    background: var(--gradient-tech);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+        .card h3 {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--texto-principal);
+        }
+
+        /* Layout de Projetos */
+        .projetos {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .projeto {
+            padding: 30px;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .projeto:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateX(5px);
+        }
+
+        .projeto h3 {
+            font-size: 20px;
+            color: #ffffff;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .projeto h3 span {
+            font-size: 12px;
+            font-weight: 400;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            padding: 4px 12px;
+            border-radius: 30px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .projeto p {
+            color: var(--texto-secundario);
+            font-size: 14.5px;
+            margin-bottom: 20px;
+        }
+
+        /* Tags de Recursos dos Projetos */
+        .tags-container {
+            margin-bottom: 15px;
+        }
+
+        .tags-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 500;
+            background: #1e293b;
+            color: #cbd5e1;
+        }
+
+        .badge-concept {
+            background: rgba(6, 182, 212, 0.1);
+            color: #22d3ee;
+            border: 1px solid rgba(6, 182, 212, 0.15);
+        }
+
+        /* Seção Contato / Extras */
+        aside {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            border: 1px solid var(--border-glow);
+            padding: 40px;
+            border-radius: 24px;
+            margin-bottom: 40px;
+        }
+
+        .contato-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .contato-item {
+            font-size: 15px;
+            color: var(--texto-secundario);
+        }
+
+        .contato-item strong {
+            color: #ffffff;
+            display: block;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .redes {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .redes a {
+            background: #1e293b;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .redes a:hover {
+            background: var(--gradient-tech);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);
+        }
+
+        /* Rodapé */
+        footer {
+            background: #020617;
+            color: var(--texto-secundario);
+            text-align: center;
+            padding: 35px 20px;
+            border-top: 1px solid var(--border-glow);
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 4px 0;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 36px;
+            }
+            header p {
+                font-size: 14px;
+            }
+            nav {
+                gap: 20px;
+                padding: 15px;
+            }
+            nav a {
+                font-size: 14px;
+            }
+            section {
+                padding: 25px;
+            }
+            .projeto h3 {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#extras">Contato</a>
+    </nav>
+
+    <header>
+        <div class="avatar-container">
+            <img src="https://media.licdn.com/dms/image/v2/D5603AQFlTkQ73znU6Q/profile-displayphoto-scale_400_400/B56Zq6YM4mI8Ak-/0/1764063499814?e=1784160000&amp;v=beta&amp;t=fpr02VpWop4ZIAjw9iE7O-ldKyRNNH38CV-wsDy9u68" alt="Kelisson Oliveira">
+        </div>
+        <h1>Kelisson Oliveira</h1>
+        <h3>Estudante de Análise e Desenvolvimento de Sistemas</h3>
+        <p>Estagiário em Infraestrutura de TI • Apaixonado por Redes, Cloud e Tecnologia.</p>
+        <a href="#projetos" class="btn"><i class="fa-solid fa-code"></i> Ver Projetos</a>
+    </header>
+
+    <main>
+        
+        <section id="sobre">
+            <h2>Sobre Mim</h2>
+            <p>
+                Olá! Sou Kelisson Oliveira, estudante de Análise e Desenvolvimento de Sistemas e atualmente estagiário na área de Infraestrutura de TI. 
+                Tenho grande interesse em Redes de Computadores, Servidores Windows, Computação em Nuvem e Segurança da Informação. 
+                Meu objetivo é crescer profissionalmente, conquistar certificações Microsoft como AZ-900 e AZ-104 e construir uma carreira sólida na área de Infraestrutura e Cloud Computing.
+            </p>
+        </section>
+
+        <section id="habilidades">
+            <h2>Habilidades</h2>
+            <div class="cards">
+                <div class="card">
+                    <i class="fa-brands fa-html5"></i>
+                    <h3>HTML5</h3>
+                </div>
+                <div class="card">
+                    <i class="fa-brands fa-css3-alt"></i>
+                    <h3>CSS3</h3>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <h3>Redes</h3>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-headset"></i>
+                    <h3>Suporte</h3>
+                </div>
+                <div class="card">
+                    <i class="fa-brands fa-microsoft"></i>
+                    <h3>Microsoft</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="projetos">
+            <h2>Projetos</h2>
+            <div class="projetos">
+                
+                <div class="projeto">
+                    <h3>Sistema de Cadastro de Livros <span>Linguagem C</span></h3>
+                    <p>
+                        Sistema completo desenvolvido em linguagem C utilizando o ambiente Dev-C++. O software permite o gerenciamento dinâmico de acervos através de rotinas otimizadas para: cadastrar novos livros, listar registros salvos, pesquisar obras rapidamente por código identificador, editar informações existentes e ordenar o acervo de forma cronológica pelo ano de publicação.
+                    </p>
+                    <div class="tags-container">
+                        <div class="tags-title">Recursos do Sistema:</div>
+                        <div class="badges">
+                            <span class="badge">✔️ Cadastro</span>
+                            <span class="badge">✔️ Listagem</span>
+                            <span class="badge">✔️ Pesquisa por Código</span>
+                            <span class="badge">✔️ Ordenação por Ano</span>
+                            <span class="badge">✔️ Edição de Dados</span>
+                        </div>
+                    </div>
+                    <div class="tags-container">
+                        <div class="tags-title">Conceitos Aplicados:</div>
+                        <div class="badges">
+                            <span class="badge badge-concept">🔹 Struct</span>
+                            <span class="badge badge-concept">🔹 Vetores</span>
+                            <span class="badge badge-concept">🔹 Busca Sequencial</span>
+                            <span class="badge badge-concept">🔹 Ordenação</span>
+                            <span class="badge badge-concept">🔹 Menu Interativo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="projeto">
+                    <h3>Landing Page Responsiva <span>Front-End</span></h3>
+                    <p>
+                        Página desenvolvida utilizando HTML5 e CSS3 modernos. O projeto foca em alta performance, boas práticas de responsividade (Mobile First), layout fluido e uma estética corporativa extremamente atraente e profissional.
+                    </p>
+                </div>
+
+                <div class="projeto">
+                    <h3>Organização de Infraestrutura <span>Infraestrutura e TI</span></h3>
+                    <p>
+                        Projeto corporativo focado no mapeamento estrutural e na organização física/lógica de equipamentos, periféricos e ativos de TI implementados durante o período de estágio, otimizando o fluxo de suporte técnico.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+       <!-- Seção Contato -->
+        <aside id="extras">
+            <h2>Contato</h2>
+            <div class="contato-info">
+                <div class="contato-item">
+                    <strong>Email:</strong>
+                    Kelisson98oliveira@gmail.com
+                </div>
+                <div class="contato-item">
+                    <strong>WhatsApp:</strong>
+                    (35) 98427-6915
+                </div>
+                <div class="contato-item">
+                    <strong>GitHub:</strong>
+                    github.com/Kelissondev
+                </div>
+                <div class="contato-item">
+                    <strong>LinkedIn:</strong>
+                    linkedin.com/in/kelisson-oliveira-52b595350
+                </div>
+                <div class="contato-item">
+                    <strong>Instagram:</strong>
+                    @KelissonOliveira_
+                </div>
+            </div>
+            
+            <div class="redes">
+                <a href="https://wa.me/5535984276915" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a href="https://github.com/Kelissondev" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="https://www.linkedin.com/in/kelisson-oliveira-52b595350" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                <a href="https://instagram.com/KelissonOliveira_" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Kelisson Oliveira</p>
+        <p>Desenvolvido com foco em performance usando HTML5 e CSS3 Premium Theme</p>
+    </footer>
+
+</body>
+</html>
